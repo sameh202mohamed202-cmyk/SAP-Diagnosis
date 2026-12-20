@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y3CZ1jEhW9xf23Yzv9gyYVeLGSqO1LaYHpqnbhYHJfo='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow,noarchive"><title>التشخيصات الطبية للموظف</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BELyGzRAVzTl3AJfXYBGiYYWWufqjp4GpP91wpPaUiY='; style-src 'unsafe-inline'; connect-src 'self' http://127.0.0.1:18766; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow,noarchive"><title>التشخيصات الطبية للموظف</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f7;color:#142f42;font:15px/1.55 system-ui,'Segoe UI',Arial,sans-serif}.wrap{width:min(100% - 32px,1280px);margin:auto}header{background:#122e41;color:#fff;padding:16px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750}.private{color:#dcf3ed;font-size:.85rem;padding:4px 9px;border-radius:6px;background:#23495b}main{padding:24px 0 32px}h1{font-size:clamp(24px,4vw,34px);margin:0;line-height:1.18}h2{font-size:20px;margin:0}p{margin:5px 0}.muted{color:#4d6677}.card{background:#fff;border-radius:12px;border:1px solid #cbdde6;padding:16px;margin-block:13px;min-width:0}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.row label{display:block;font-weight:650;font-size:14px;margin-bottom:4px}.sapfield{flex:1;min-width:155px;max-width:350px}.row .wide{flex:1;min-width:150px}.row .date{flex:0 1 160px}input,select,button{font:inherit;min-height:43px;border:1px solid #a8bfca;background:#fff;color:#173a4f;border-radius:7px;padding:7px 11px;max-width:100%}input,select{width:100%}#sap{text-align:right;direction:ltr}input[type=date]{direction:ltr}button{cursor:pointer;font-weight:680;white-space:normal}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #036a92;outline-offset:2px}button.primary{color:white;border-color:#00635b;background:#00635b}button:disabled{cursor:default;opacity:.64}.status{padding:10px 13px;background:#edf6fa;border:1px solid #d0e2ea;border-radius:8px;margin-top:10px}.status.error{color:#8c2b2b;background:#fff2ef;border-color:#ebc8c4}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.identity{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 0}.identity>div{padding:7px 9px;border-radius:7px;background:#f1f6f8;overflow-wrap:anywhere}.identity dt{font-size:13px;color:#456476}.identity dd{margin:0;font-weight:650}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.source{margin:0;min-width:0}.tag{border-radius:6px;background:#def0e9;color:#195441;padding:4px 8px;font-weight:650;font-size:13px}.tag.periodic{background:#e3eff9;color:#214e75}.source-note{font-size:13px}.time-stamp{font-size:13px;overflow-wrap:anywhere}.time-stamp bdi{display:inline-block}.tablebox{overflow:auto;margin-top:10px;max-height:32rem;border:1px solid #dae6ed;border-radius:8px}.tablebox:focus-visible{outline:2px solid #036a92}table{border-collapse:collapse;width:100%;text-align:start;min-width:350px}caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}th,td{padding:9px 8px;text-align:start;border-bottom:1px solid #e0e9ee;vertical-align:top}th{font-size:13px;background:#edf5f8;position:sticky;top:0;z-index:1}tbody tr:nth-child(even){background:#f8fbfc}tbody tr:last-child td{border-bottom:0}td.smallcol,td.amount{white-space:nowrap;font-variant-numeric:tabular-nums}td.details{min-width:108px;overflow-wrap:anywhere}td.details small{display:block;font-size:12px;color:#465f70}.empty{margin:12px 0 0;color:#4a6675}#claim-summary{margin-top:18px}#claim-summary h3{margin:0}#claim-summary tfoot{background:#edf5f8;font-weight:700}#claim-summary tbody th,#claim-summary tfoot th{position:static;background:transparent;font-size:inherit}.hiddenlabel{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}[hidden]{display:none!important}
 @media(max-width:900px){.identity{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:8px 5px}}
@@ -34,7 +34,7 @@ header .wrap{min-height:34px}.private{display:inline-block}.brand{font-size:17px
 <main class="wrap">
 
 <section id="signin" class="card" aria-labelledby="access-title">
-<span class="tag">دخول المستخدمين</span>
+<span class="tag">تسجيل الدخول</span>
 <h1 id="access-title">التشخيصات الطبية للموظف</h1>
 
 <form id="unlock" autocomplete="off">
@@ -240,9 +240,34 @@ function revealPassword(show){
  $('reveal').textContent=show?'إخفاء':'إظهار';
  $('reveal').setAttribute('aria-pressed',String(show));
 }
+// This public key can only encrypt a login for the owner machine. The desktop
+// validates both credentials, chooses the role and consumes a single-use ticket.
+async function openDesktop(name,password){
+ const host='http://127.0.0.1:18766';
+ const opts={credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',mode:'cors'};
+ const b64=raw=>btoa(String.fromCharCode(...new Uint8Array(raw)));
+ const request=async body=>{
+  const r=await fetch(host+'/desktop-entry',{...opts,...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+  if(r.status===429)throw Error('rate');
+  if(!r.ok)throw Error('account');
+  return r.json();
+ };
+ const {challenge}=await request();
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(challenge))throw Error();
+ const key=await crypto.subtle.importKey('spki',bytes('MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwDF3j/1B/dqof1m1gCmjvd5wrtCRjrqqWRN10ySXVylWaKCULIGByLzfQh2lY6ROUEvhfFMIm/qS9mD/XY79K3wAY0b8E+3o3vqfrAYHzrMYWgTtoi72pywu9Lu5CS9OwJ3U48vYVfrBzr6JpWuvUVkH9K6KcW8c0866nH4Mw6PDLtc//0ibWLMnvPWxi/PXPcq1K5/9rXeHsCZPTMGiAmTlUfG2GH1DAYvqCqigIZ01b6kF6BF3HOZoWRJU1nKpVfZXi4lBFVgMETf+/RO5611mz0zCJkLjZdbQD+jgfkbbQ9PXh9C8LHoaKZmgMSABNSpx3ZnYPT/ozKRFGH6HbV9clsCk/ph5h9erjZysvfyBb6c0kKRmDe5iDJbZiMU1DT5WcOXuuwghzPWRxbq2S0lVedRmzQj1BkW2ThqFu3cZvsCvuSesGTq8Rrf88ZKXLUlDzZHfLcT4XfPUEn9fS8S7Tj++EWYnIftz3P3QQEDIZrd0AI/oPh7dZHpMSJetAgMBAAE='),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const raw=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const proof=b64(crypto.getRandomValues(new Uint8Array(32)));
+ const oneUse=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']);
+ const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},key,raw);
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(challenge)},oneUse,enc.encode(JSON.stringify({name,password,proof})));
+ const reply=await request({challenge,key:b64(wrapped),iv:b64(iv),data:b64(data)});
+ if(reply.proof!==proof||!/^[a-zA-Z0-9_-]{43}$/.test(reply.ticket))throw Error();
+ location.replace(host+'/index_v2.html#entry='+reply.ticket);
+}
 async function unlock(event){
  event.preventDefault();if($('open').disabled)return;
- const user=$('user').value.trim().normalize('NFC').replace(/[A-Z]/g,c=>c.toLowerCase());
+ const name=$('user').value.trim().normalize('NFC');
+ const user=name.replace(/[A-Z]/g,c=>c.toLowerCase());
  revealPassword(false);
  const pass=$('pass').value;$('pass').value='';
  if(!user||!pass){hint('login-msg','أدخل اسم المستخدم وكلمة المرور.',true);return}
@@ -256,10 +281,15 @@ async function unlock(event){
   const tagBytes=await stretch(enc.encode(user),enc.encode('pages/user/v3/'+info.id),600000);
   const tag=btoa(String.fromCharCode(...new Uint8Array(tagBytes)));
   const slot=info.grants[tag];
-  const pwKey=await stretch(enc.encode('SAP viewer v2\0'+pass),slot?bytes(slot[0]):new Uint8Array(tagBytes,0,16),600000);
+  if(!slot){
+   step=3;
+   hint('login-msg','جارٍ التحقق من الحساب على جهاز الإدارة…');
+   await openDesktop(name,pass);
+   return;
+  }
+  const pwKey=await stretch(enc.encode('SAP viewer v2\0'+pass),bytes(slot[0]),600000);
   const context='pages/login/v3/'+info.id+'/'+tag;
   const wrap=await aes(await stretch(pwKey,enc.encode(context),1200000));
-  if(!slot)throw Error();
   const key=await aes(await decrypt(wrap,bytes(slot[1]),context));
   step=2;
   const index=await opened(key,await resource('lookup.bin?v='+info.id+'&login=3'),'pages/index/'+info.id);
@@ -269,8 +299,12 @@ async function unlock(event){
   locations=index.locations;lookupIndex=index.map;contentKey=ck;version=index.version;numericIds=index.numeric_ids===true;
   $('user').value='';$('signin').hidden=true;$('app').hidden=false;
   hint('login-msg','');clearScreen();resetClock();
- }catch{
-  if(mine===seq)hint('login-msg',step===1?'تعذّر الدخول. راجع اسم المستخدم وكلمة المرور أو تواصل مع المسؤول.':'تعذّر تحميل النسخة الحالية. تحقق من الاتصال وأعد المحاولة بعد اكتمال النشر.',true);
+ }catch(err){
+  if(mine!==seq)return;
+  let msg='تعذّر تحميل النسخة الحالية. تحقق من الاتصال وأعد المحاولة بعد اكتمال النشر.';
+  if(step===1)msg='راجع كلمة مرور حساب الاستعلام ولغة الكتابة والمسافات. لو غيّرت كلمة المرور مؤخرًا تأكد من نشر التحديث.';
+  if(step===3)msg=err.message==='rate'?'محاولات كثيرة. انتظر دقيقة.':err.message==='account'?'راجع اسم الحساب وكلمة المرور.':'راجع اسم المستخدم. للحساب المحلي، افتح تشغيل النظام على جهاز الإدارة واسمح للمتصفح بالاتصال به.';
+  hint('login-msg',msg,true);$('pass').focus();
  }finally{$('open').disabled=false}
 }
 async function stretch(input,salt,iterations){
@@ -278,6 +312,9 @@ async function stretch(input,salt,iterations){
  return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations},material,256);
 }
 function prepare(){
+ if(location.protocol==='file:'){
+  hint('login-msg','افتح الرابط المنشور في المتصفح أو استخدم تشغيل النظام على جهاز الإدارة.',true);return;
+ }
  $('reveal').onclick=()=>revealPassword($('pass').type==='password');
  for(const field of [$('pass'),$('user')])field.oninput=()=>hint('login-msg','');
  $('open').disabled=true;
