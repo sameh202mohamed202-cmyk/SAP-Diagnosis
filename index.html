@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qq6yVHPgi+c4CY2wbSSkasrA6LUqUQUXA0WGPcm289M='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow,noarchive"><title>التشخيصات الطبية للموظف</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f7;color:#142f42;font:15px/1.55 system-ui,'Segoe UI',Arial,sans-serif}.wrap{width:min(100% - 32px,1280px);margin:auto}header{background:#122e41;color:#fff;padding:16px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750}.private{color:#dcf3ed;font-size:.85rem;padding:4px 9px;border-radius:6px;background:#23495b}main{padding:24px 0 32px}h1{font-size:clamp(24px,4vw,34px);margin:0;line-height:1.18}h2{font-size:20px;margin:0}p{margin:5px 0}.muted{color:#4d6677}.card{background:#fff;border-radius:12px;border:1px solid #cbdde6;padding:16px;margin-block:13px;min-width:0}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.row label{display:block;font-weight:650;font-size:14px;margin-bottom:4px}.sapfield{flex:1;min-width:155px;max-width:350px}.row .wide{flex:1;min-width:150px}.row .date{flex:0 1 160px}input,select,button{font:inherit;min-height:43px;border:1px solid #a8bfca;background:#fff;color:#173a4f;border-radius:7px;padding:7px 11px;max-width:100%}input,select{width:100%}#sap{text-align:right;direction:ltr}input[type=date]{direction:ltr}button{cursor:pointer;font-weight:680;white-space:normal}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #036a92;outline-offset:2px}button.primary{color:white;border-color:#00635b;background:#00635b}button:disabled{cursor:default;opacity:.64}.status{padding:10px 13px;background:#edf6fa;border:1px solid #d0e2ea;border-radius:8px;margin-top:10px}.status.error{color:#8c2b2b;background:#fff2ef;border-color:#ebc8c4}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.identity{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 0}.identity>div{padding:7px 9px;border-radius:7px;background:#f1f6f8;overflow-wrap:anywhere}.identity dt{font-size:13px;color:#456476}.identity dd{margin:0;font-weight:650}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.source{margin:0;min-width:0}.tag{border-radius:6px;background:#def0e9;color:#195441;padding:4px 8px;font-weight:650;font-size:13px}.tag.periodic{background:#e3eff9;color:#214e75}.source-note{font-size:13px}.time-stamp{font-size:13px;overflow-wrap:anywhere}.time-stamp bdi{display:inline-block}.tablebox{overflow:auto;margin-top:10px;max-height:32rem;border:1px solid #dae6ed;border-radius:8px}.tablebox:focus-visible{outline:2px solid #036a92}table{border-collapse:collapse;width:100%;text-align:start;min-width:350px}caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}th,td{padding:9px 8px;text-align:start;border-bottom:1px solid #e0e9ee;vertical-align:top}th{font-size:13px;background:#edf5f8;position:sticky;top:0;z-index:1}tbody tr:nth-child(even){background:#f8fbfc}tbody tr:last-child td{border-bottom:0}td.smallcol,td.amount{white-space:nowrap;font-variant-numeric:tabular-nums}td.details{min-width:108px;overflow-wrap:anywhere}td.details small{display:block;font-size:12px;color:#465f70}.empty{margin:12px 0 0;color:#4a6675}#claim-summary{margin-top:18px}#claim-summary h3{margin:0}#claim-summary tfoot{background:#edf5f8;font-weight:700}#claim-summary tbody th,#claim-summary tfoot th{position:static;background:transparent;font-size:inherit}.hiddenlabel{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}[hidden]{display:none!important}
+@media(max-width:900px){.identity{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:8px 5px}}
+@media(max-width:720px){.sources{grid-template-columns:1fr}.identity{grid-template-columns:repeat(2,minmax(0,1fr))}.row .date{flex:1}.card{padding:12px}}
+@media(max-width:400px){.wrap{width:calc(100% - 20px)}.row{gap:6px}.row .sapfield{max-width:none;flex-basis:100%}.row .date{min-width:130px}button{padding-inline:8px}.private{font-size:12px}table{min-width:330px}}
+
+body{background:#f0f5f7} .wrap{width:min(calc(100% - 32px),1280px)}
+header .wrap{min-height:34px}.private{display:inline-block}.brand{font-size:17px}
+#signin{width:min(100%,455px);margin:clamp(22px,8vh,92px) auto 24px;padding:clamp(20px,4vw,32px);border-radius:18px;border:1px solid #d2e1e8;box-shadow:0 10px 30px #0e36400a}
+#signin label{display:block;margin-top:14px;margin-bottom:5px;font-weight:650}
+#signin input{min-height:46px;padding:9px 12px}
+#signin button{width:100%;margin-top:19px;min-height:46px}
+#signin h1{font-size:clamp(22px,3vw,27px);margin-bottom:9px;line-height:1.45}
+#signin .tag{margin-bottom:15px;display:inline-flex;align-items:center;gap:7px}
+#signin .tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#157661}
+#signin .muted{font-size:14px}
+#signin .foot{margin:21px 0 0;padding-top:15px;border-top:1px solid #e1e9ee}
+#status{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:14px 0 4px;background:#edf7f5;color:#1b524d;border-color:#cee4e0}
+#status bdi{font-weight:700}#close{border-color:#b5cbd2}
+#demo{margin:14px auto 0;padding:10px 14px;background:#fff5dc;border:1px solid #e9d39f;color:#6a4607;border-radius:9px;width:min(100%,620px);text-align:center}
+@media(max-width:420px){.wrap{width:calc(100% - 20px)}.private{font-size:12px}.brand{font-size:15px}#signin{padding:19px}}
+@media(max-width:520px){
+ .tablebox table{min-width:0;font-size:clamp(12px,3.5vw,14px)}
+ .tablebox th,.tablebox td{padding:9px 4px}
+ .tablebox th{font-size:12px}
+ td.details{min-width:0}
+ td.amount small{display:block;white-space:normal;font-size:11px}
+ #claim-table td:last-child,#med-table td:last-child,#claim-summary td:last-child{white-space:normal}
+}
+#status{display:none}#close{display:grid;place-items:center;min-width:44px;padding:8px}#extra[hidden]{display:none}</style></head><body>
+<header><div class="wrap"><span class="brand">السجل الطبي للموظف</span><span class="private">استعلام الفريق</span></div></header>
+<main class="wrap">
+
+<section id="signin" class="card" aria-labelledby="access-title">
+<span class="tag">دخول المستخدمين</span>
+<h1 id="access-title">التشخيصات الطبية للموظف</h1>
+<p class="muted">سجّل الدخول للبحث برقم <bdi>SAP</bdi>. يتم فتح السجل على جهازك.</p>
+<form id="unlock" autocomplete="off">
+<div id="extra"><label for="access">رابطك الشخصي</label><input id="access" dir="ltr" type="password" autocomplete="off" placeholder="ألصق الرابط الكامل هنا"></div><label for="user">اسم المستخدم</label><input type="text" id="user" dir="auto" required autocomplete="off" maxlength="120" spellcheck="false" autocapitalize="off">
+<label for="pass">كلمة المرور</label><input type="password" id="pass" required dir="auto" autocomplete="off">
+<button id="open" class="primary" type="submit" disabled>فتح السجل الطبي</button></form>
+<p id="login-msg" class="status" role="status" hidden></p>
+<p class="muted foot">استخدم الرابط المخصّص لحسابك ولا تشاركه. تُقفل الجلسة بعد ١٥ دقيقة من عدم الاستخدام.</p>
+<noscript>يلزم تشغيل JavaScript لفتح الملف.</noscript>
+</section>
+<div id="app" hidden>
+<div class="topline"><h1>التشخيصات الطبية للموظف</h1><button type="button" id="close" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg></button></div>
+<p class="muted">ابحث برقم SAP لعرض تشخيصات التكاليف والخدمات والأدوية بجانب تشخيصات الكشف الدوري.</p>
+<!--SEARCH_PANEL--><section class="card" aria-label="البحث برقم الموظف">
+<form class="row" id="find"><div class="sapfield"><label for="sap">رقم SAP</label><input id="sap" type="text" maxlength="10" autocomplete="off" inputmode="numeric" required></div><button class="primary" type="submit" id="go">عرض السجل</button><button type="button" id="clear">مسح الشاشة</button></form>
+<p class="status" id="status" role="status"></p><p class="status" id="message" role="status">أدخل رقم SAP لعرض سجل موظف واحد.</p></section>
+<section id="result" hidden>
+<section class="card" aria-labelledby="title-employee"><div class="topline"><h2 id="title-employee">بيانات الموظف</h2><button id="privacy" type="button" aria-pressed="false">إخفاء بيانات الموظف</button></div><p id="employee-msg" class="muted" hidden></p><dl id="identity" class="identity"></dl></section>
+<section class="card" aria-labelledby="title-period"><h2 id="title-period">الفترة وطريقة التجميع</h2><p class="muted">الفترة تشمل تاريخ البداية والنهاية وتُطبَّق على التاريخ المسجّل لكل مصدر. التجميع لا يغيّر السجلات أو أعدادها.</p>
+<div class="row"><div class="date"><label for="from">من تاريخ</label><input type="date" id="from"></div><div class="date"><label for="to">إلى تاريخ</label><input type="date" id="to"></div><div class="wide"><label for="grain">التجميع الزمني</label><select id="grain"><option value="day">حسب اليوم</option><option value="month">حسب الشهر</option><option value="year">حسب السنة</option></select></div><button type="button" id="reset-period">إلغاء تحديد الفترة</button></div>
+<p id="filter-error" class="status error" role="alert" hidden>تاريخ البداية يجب أن يسبق تاريخ النهاية أو يساويه.</p></section>
+<div class="sources" id="sources">
+<section class="card source" aria-labelledby="cost-title"><div class="topline"><h2 id="cost-title">تشخيصات التكاليف والخدمات والأدوية</h2><span class="tag" id="cost-count"></span></div><p class="muted time-stamp" id="cost-date"></p><p class="muted source-note">السجلات المجمّعة حسب الفترة والتشخيص، وليست عدد الزيارات.</p><p class="empty" id="cost-empty">لا توجد تشخيصات في الفترة المحددة.</p><div class="tablebox" id="cost-table" tabindex="0" aria-label="جدول تشخيصات التكاليف" hidden><table><caption>تشخيصات التكاليف والخدمات والأدوية</caption><thead><tr><th scope="col">الفترة</th><th scope="col">التشخيص</th><th scope="col">السجلات</th></tr></thead><tbody id="cost-body"></tbody></table></div></section>
+<section class="card source" aria-labelledby="periodic-title"><div class="topline"><h2 id="periodic-title">تشخيصات الكشف الدوري</h2><span class="tag periodic" id="periodic-count"></span></div><p class="muted time-stamp" id="periodic-date"></p><p class="muted source-note">السجلات المجمّعة حسب الفترة والتشخيص، وليست عدد الزيارات.</p><p class="empty" id="periodic-empty">لا توجد تشخيصات في الفترة المحددة.</p><div class="tablebox" id="periodic-table" tabindex="0" aria-label="جدول تشخيصات الكشف الدوري" hidden><table><caption>تشخيصات الكشف الدوري</caption><thead><tr><th scope="col">الفترة</th><th scope="col">التشخيص</th><th scope="col">السجلات</th></tr></thead><tbody id="periodic-body"></tbody></table></div></section>
+</div>
+<section class="card" id="claims" aria-labelledby="claims-title"><h2 id="claims-title">نماذج المطالبات والتكاليف</h2><p class="muted">التكاليف حسب نوع نموذج المطالبة والفترة. هذا الجدول لا يضيف سجلات إلى عدد التشخيصات.</p><div class="row"><div class="wide"><label for="claim-kind">نوع نموذج المطالبة</label><select id="claim-kind"><option value="">كل الأنواع</option></select></div></div>
+<p id="claim-date" class="muted time-stamp"></p>
+<p id="claim-empty" class="empty">لا توجد سجلات مطابقة للفترة ونوع النموذج.</p><div class="tablebox" id="claim-table" tabindex="0" aria-label="جدول نماذج المطالبات" hidden><table><caption>نماذج المطالبات والتكاليف</caption><thead><tr><th scope="col">الفترة</th><th scope="col">نوع النموذج</th><th scope="col">السجلات</th><th scope="col">التكلفة</th><th scope="col">العملة</th></tr></thead><tbody id="claim-body"></tbody></table></div>
+<section id="claim-summary" aria-labelledby="claim-summary-title" hidden>
+<h3 id="claim-summary-title">ملخص التكلفة حسب السنة</h3><p class="muted">حسب الفترة ونوع النموذج المحدّدين. لا تُجمع العملات المختلفة معًا.</p>
+<div class="tablebox" tabindex="0" aria-label="تكلفة المطالبات حسب السنة"><table><caption>تكلفة المطالبات حسب السنة</caption><thead><tr><th scope="col">السنة</th><th scope="col">السجلات</th><th scope="col">التكلفة</th><th scope="col">العملة</th></tr></thead><tbody id="claim-year-body"></tbody><tfoot id="claim-total-body"></tfoot></table></div>
+</section></section>
+<section class="card" id="medications" aria-labelledby="med-title">
+<h2 id="med-title">الأدوية</h2><p class="muted" id="med-date"></p>
+<p id="med-note" class="empty"></p>
+<div class="tablebox" id="med-table" tabindex="0" aria-label="جدول الأدوية" hidden><table><caption>الأدوية</caption>
+<thead><tr><th scope="col">الفترة</th><th scope="col">اسم الدواء</th><th scope="col">السجلات</th><th scope="col">التكلفة</th><th scope="col">العملة</th></tr></thead><tbody id="med-body"></tbody></table></div></section>
+</section><!--END_SEARCH_PANEL--></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+/*RECORD_TOOLS*/
+const fields=[['sap','رقم SAP'],['name','الاسم'],['workplace','مكان العمل'],['group','المجموعة'],['gdb','GDB'],['act','ACT'],['section','القسم'],['age','العمر'],['experience','الخبرة'],['job','المسمّى الوظيفي']];
+const number=new Intl.NumberFormat('ar-EG',{numberingSystem:'latn',maximumFractionDigits:0});
+const money=new Intl.NumberFormat('ar-EG',{numberingSystem:'latn',minimumFractionDigits:2,maximumFractionDigits:2});
+let data=null,sapShown=null,seq=0,privateMode=false,busy=false;
+let lookupIndex=null,contentKey=null,version=null,cache=null,lockTimer,numericIds=false;
+const digits=value=>String(value).trim().replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x)));
+function hint(id,value,err=false){const el=$(id);el.hidden=!value;el.textContent=value;el.classList.toggle('error',err)}
+function el(tag,value,cls){const a=document.createElement(tag);if(value!==undefined)a.textContent=value;if(cls)a.className=cls;return a}
+function put(node,parts){const f=document.createDocumentFragment();for(const p of parts)f.append(p);node.replaceChildren(f)}
+function str(x){return x===undefined||x===null?'':String(x).trim()}
+function dateOnly(x){const value=str(x);return /^\d{4}-\d{2}-\d{2}(?:$|[ T])/.test(value)?value.slice(0,10):''}
+function dateStamp(x){const s=str(x);return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,16).replace('T',' '):''}
+function sumCount(x){const n=Number(x);return Number.isFinite(n)&&n>0?n:0}
+function amount(x){const n=Number(x);return x!==null&&x!==''&&x!==undefined&&Number.isFinite(n)?n:null}
+function lock(){ $('go').disabled=busy||!lookupIndex; }
+function hide(){ $('result').hidden=true;$('title-employee').textContent='بيانات الموظف';for(const id of ['identity','cost-body','periodic-body','claim-body','claim-year-body','claim-total-body','med-body'])$(id).replaceChildren();data=null; }
+function clearScreen(){
+ ++seq;sapShown=null;privateMode=false;busy=false;hide();cache=null;
+ for(const id of ['sap','from','to'])$(id).value='';
+ $('grain').value='day';$('claim-kind').replaceChildren();
+ for(const id of ['employee-msg','med-note','cost-count','periodic-count','cost-date','periodic-date','claim-date','med-date'])$(id).textContent='';
+ lock();hint('message','أدخل رقم SAP لعرض سجل موظف واحد.');$('sap').focus();
+}
+function renderIdentity(){
+ const ambiguous=data?.employee?.status==='ambiguous';const person=ambiguous?{}:(data?.employee||{});
+ $('privacy').textContent=privateMode?'إظهار بيانات الموظف':'إخفاء بيانات الموظف';
+ $('privacy').setAttribute('aria-pressed',String(privateMode));
+ $('privacy').disabled=Object.keys(person).length===0;
+ $('title-employee').textContent=privateMode?'بيانات الموظف مخفية':'بيانات الموظف';
+ const rows=privateMode||!Object.keys(person).length?[]:fields.map(([k,t])=>{const d=el('div');let val=person[k];if(k==='sap')val=val??sapShown;if(k==='section')val=val??person.department;d.append(el('dt',t),el('dd',str(val)||'غير متاح'));return d});
+ put($('identity'),rows);
+ const rosterNote={latest_inactive:'تظهر بيانات آخر سجل وظيفي منتهٍ.',assignment_conflict:'توجد سجلات وظيفية مختلفة لهذا الموظف. عُرضت البيانات المشتركة فقط.'}[person.status];
+ $('employee-msg').hidden=privateMode||(!rosterNote&&Object.keys(person).length>0);
+ $('employee-msg').textContent=rosterNote||(ambiguous?'رقم SAP له أكثر من بطاقة مختلفة في شيت العاملين. أخفينا بيانات البطاقة وعرضنا السجلات المحفوظة لهذا الرقم.':'لا توجد بطاقة مطابقة في شيت العاملين. تعرض النتائج المحفوظة إن وُجدت.');
+}
+function byWindow(x,from,to){return !from&&!to||Boolean(x&&(!from||x>=from)&&(!to||x<=to))}
+function bucket(x,g){return x?x.slice(0,g==='year'?4:g==='month'?7:10):''}
+function bucketLabel(b){return b||'التاريخ غير متاح'}
+function headerDates(){
+ for(const [id,source] of [['cost','cost'],['periodic','periodic'],['claim','claims'],['med','medications']]){
+  const date=dateOnly(data.freshness?.['latest_'+source]);
+  const node=$(id+'-date');
+  if(!date&&(id==='claim'||id==='med')){node.replaceChildren();continue}
+  put(node,[document.createTextNode('آخر تاريخ متاح في المصدر: '),el('bdi',date||'غير متاح')]);
+ }
+}
+function diagGroups(src,from,to,grain){
+ const groups=new Map();
+ for(const d of data.diagnoses??[]){
+  if(d.src!==src)continue;const date=dateOnly(d.day);if(!byWindow(date,from,to))continue;
+  const b=bucket(date,grain),label=str(d.label_ar)||str(d.label_original)||str(d.code)||'غير مسمّى',code=str(d.code),original=str(d.label_original);
+  const k=JSON.stringify([b,code,label]);if(!groups.has(k))groups.set(k,{b,code,label,original,count:0});groups.get(k).count+=sumCount(d.records)
+ }
+ return [...groups.values()].sort((a,b)=>b.b.localeCompare(a.b)||b.count-a.count||a.label.localeCompare(b.label,'ar'));
+}
+function diagnosisRow(x){
+ const tr=el('tr'), time=el('td',undefined,'smallcol'), text=el('td',x.label,'details');
+ time.append(el('bdi',bucketLabel(x.b)));if(x.code&&x.code!==x.label)text.append(el('small',x.code));if(x.original&&x.original!==x.label&&x.original!==x.code)text.append(el('small',x.original));
+ tr.append(time,text,el('td',number.format(x.count),'smallcol'));return tr
+}
+function claimCurrency(value){
+ const c=str(value).trim();
+ return !c || ['EGP','LE','L.E','L.E.','E£','ج.م','ج.م.','جنيه مصري','جنية مصري'].includes(c.toUpperCase())?'EGP':c;
+}
+function claimGroups(from,to,grain,kind,rows=data.claims??[]){
+ const groups=new Map();
+ for(const d of rows){const date=dateOnly(d.day),k=str(d.kind)||'النوع غير مسجّل';if((kind&&k!==kind)||!byWindow(date,from,to))continue;
+  const b=bucket(date,grain),c=claimCurrency(d.currency),id=JSON.stringify([b,k,c]);if(!groups.has(id))groups.set(id,{b,k,c,count:0,total:0,priced:0,missing:0});const g=groups.get(id);
+  g.count+=sumCount(d.records);const cost=amount(d.amount);if(cost!==null){g.total+=cost;g.priced+=d.priced_records==null?1:sumCount(d.priced_records);g.missing+=d.priced_records==null?0:Math.max(0,sumCount(d.records)-sumCount(d.priced_records))}else g.missing+=sumCount(d.records)
+ }
+ return [...groups.values()].sort((a,b)=>b.b.localeCompare(a.b)||a.k.localeCompare(b.k,'ar')||a.c.localeCompare(b.c))
+}
+function claimCost(x){return x.priced?money.format(x.total):'غير متاحة'}
+function claimCostCell(x){const c=el('td',claimCost(x),'amount');if(x.priced&&x.missing)c.append(el('small',' (المتاح فقط)'));return c}
+function claimCurrencyCell(x){return el('td',x.c==='EGP'?'جنيه مصري':x.c,'smallcol')}
+function claimRow(x){const r=el('tr'),t=el('td',undefined,'smallcol');t.append(el('bdi',bucketLabel(x.b)));r.append(t,el('td',x.k,'details'),el('td',number.format(x.count),'smallcol'),claimCostCell(x),claimCurrencyCell(x));return r}
+function claimTotals(rows){
+ const currencies=new Map();
+ for(const x of rows){
+  if(!currencies.has(x.c))currencies.set(x.c,{c:x.c,count:0,total:0,priced:0,missing:0});
+  const t=currencies.get(x.c);
+  for(const f of ['count','total','priced','missing'])t[f]+=x[f];
+ }
+ return [...currencies.values()].sort((a,b)=>a.c.localeCompare(b.c));
+}
+function claimSummaryRow(label,x){
+ const r=el('tr'),head=el('th');head.scope='row';head.append(el('bdi',label));
+ const cost=claimCostCell(x);
+
+ r.append(head,el('td',number.format(x.count),'smallcol'),cost,claimCurrencyCell(x));return r;
+}
+function renderClaimSummary(from,to,kind){
+ const yearly=claimGroups(from,to,'year',kind);
+ const years=new Map();
+ for(const x of yearly){
+  if(!years.has(x.b))years.set(x.b,[]);
+  years.get(x.b).push(x);
+ }
+ $('claim-summary').hidden=!yearly.length;
+ put($('claim-year-body'),[...years].flatMap(([year,rows])=>claimTotals(rows).map(x=>claimSummaryRow(bucketLabel(year),x))));
+ put($('claim-total-body'),claimTotals(yearly).map(x=>claimSummaryRow('الإجمالي',x)));
+}
+function render(){
+ if(!data)return;
+ const from=$('from').value,to=$('to').value,grain=$('grain').value,bad=Boolean(from&&to&&from>to);
+ $('filter-error').hidden=!bad;for(const id of ['sources','claims','medications'])$(id).hidden=bad;if(bad)return;
+ for(const src of ['cost','periodic']){
+  const rr=diagGroups(src,from,to,grain);$(src+'-count').textContent=number.format(rr.reduce((s,x)=>s+x.count,0))+' سجل';
+  $(src+'-empty').hidden=Boolean(rr.length);$(src+'-table').hidden=!rr.length;put($(src+'-body'),rr.map(diagnosisRow))
+ }
+ const kind=$('claim-kind').value,claims=claimGroups(from,to,grain,kind);
+ $('claim-empty').hidden=Boolean(claims.length);$('claim-table').hidden=!claims.length;put($('claim-body'),claims.map(claimRow));
+ renderClaimSummary(from,to,kind);
+ renderMedications(from,to,grain);
+}
+function renderMedications(from,to,grain){
+ const rows=(data.medications??[]).map(d=>({...d,kind:str(d.name)||'اسم الدواء غير مسجّل'}));
+ const rr=data.medications_ready?claimGroups(from,to,grain,'',rows):[];
+ $('med-note').textContent=!data.medications_ready?'بيانات الأدوية غير متاحة في هذه النسخة.':rr.length?'تُعرض الأدوية حسب الفترة المحددة. تكاليفها مدرجة بالفعل ضمن المطالبات.':'لا توجد سجلات أدوية في الفترة المحددة.';
+ put($('med-body'),rr.map(claimRow));
+ $('med-table').hidden=!rr.length;
+}
+function claimKinds(){
+ const sel=$('claim-kind'),old=sel.value;const values=[...new Set((data.claims??[]).map(d=>str(d.kind)||'النوع غير مسجّل'))].sort((a,b)=>a.localeCompare(b,'ar'));
+ put(sel,[el('option','كل الأنواع'),...values.map(x=>el('option',x))]);sel.options[0].value='';sel.value=values.includes(old)?old:'';
+}
+/*END_RECORD_TOOLS*/
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+// Never send a login, personal link or employee number to the host.
+const sitePattern=/^#k=([A-Za-z0-9_-]{43})$/;
+let personal=sitePattern.exec(location.hash)?.[1]||'', locations=null;
+if(location.hash)history.replaceState(null,'',location.pathname);
+const endpoint=(file)=>new URL('./'+file,location.href);
+async function resource(file,range){
+ const r=await fetch(endpoint(file),{mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:range?{Range:'bytes='+range[0]+'-'+(range[0]+range[1]-1)}:{}});
+ if(!r.ok)throw Error();
+ let raw=new Uint8Array(await r.arrayBuffer());
+ if(range){
+  const [start,len]=range;
+  if(r.status===200)raw=raw.slice(start,start+len);
+  if(raw.length!==len)throw Error();
+ }
+ return raw;
+}
+async function decrypt(key,raw,context){
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:enc.encode(context)},key,raw.subarray(12));
+}
+async function opened(key,raw,context){
+ const compressed=await decrypt(key,raw,context);
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(dec.decode(await new Response(stream).arrayBuffer()));
+}
+async function unpack(key,name,context){
+ const [chunk,start,len]=locations[Number(name.slice(6))];
+ const raw=await resource('part-'+String(chunk).padStart(3,'0')+'.bin?v='+version,[start,len]);
+ return opened(key,raw,context);
+}
+async function unlock(event){
+ event.preventDefault();if($('open').disabled)return;
+ const user=$('user').value.trim().normalize('NFC');
+ const pass=$('pass').value;$('pass').value='';
+ const token=personal||sitePattern.exec('#k='+$('access').value.trim().split('#k=').pop())?.[1];
+ if(!token){hint('login-msg','افتح الرابط الشخصي الذي أرسله لك مسؤول السجل.',true);return}
+ if(!user||!pass){hint('login-msg','أدخل اسم المستخدم وكلمة المرور.',true);return}
+ const mine=++seq;
+ $('open').disabled=true;hint('login-msg','جارٍ فتح السجل…');
+ let step=0;
+ try{
+  const info=JSON.parse(dec.decode(await resource('release.json?t='+Date.now())));
+  if(!/^[0-9a-f]{32}$/.test(info.id)||info.format!==1)throw Error();
+  step=1;
+  const secret=await crypto.subtle.importKey('raw',enc.encode('SAP viewer v2\0'+pass),'PBKDF2',false,['deriveBits']);
+  const personalBytes=bytes(token.replaceAll('-','+').replaceAll('_','/')+'=');
+  const tag=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(info.id+'\0'+user+'\0'+token)))));
+  const slot=info.grants[tag];
+  const pwKey=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:slot?bytes(slot[0]):personalBytes.slice(0,16),iterations:600000},secret,256);
+  if(!slot)throw Error();
+  const context='pages/v1/'+info.id+'/'+tag;
+  const material=await crypto.subtle.importKey('raw',pwKey,'HKDF',false,['deriveKey']);
+  const wrap=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:personalBytes,info:enc.encode(context)},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const key=await aes(await decrypt(wrap,bytes(slot[1]),context));
+  step=2;
+  const index=await opened(key,await resource('lookup.bin?v='+info.id),'pages/index/'+info.id);
+  const ck=await aes(bytes(index.key));
+  if(mine!==seq)return;
+  if(index.version!==info.id||!index.count||Object.keys(index.map).length!==index.count||index.locations.length!==index.parts)throw Error();
+  personal=token;$('access').value='';$('extra').hidden=true;
+  locations=index.locations;lookupIndex=index.map;contentKey=ck;version=index.version;numericIds=index.numeric_ids===true;
+  $('user').value='';$('signin').hidden=true;$('app').hidden=false;
+  hint('login-msg','');clearScreen();resetClock();
+ }catch{
+  if(mine===seq)hint('login-msg',step===1?'تعذّر الدخول. راجع الرابط الشخصي واسم المستخدم وكلمة المرور أو تواصل مع المسؤول.':'تعذّر تحميل النسخة الحالية. تحقق من الاتصال وأعد المحاولة بعد اكتمال النشر.',true);
+ }finally{$('open').disabled=false}
+}
+function prepare(){
+ $('extra').hidden=Boolean(personal);
+ if(!window.crypto?.subtle||!window.DecompressionStream||window.top!==window.self){
+  hint('login-msg','افتح الرابط مباشرةً في إصدار حديث من Chrome أو Edge أو Safari.',true);
+  return;
+ }
+ $('open').disabled=false;$(personal?'user':'access').focus();
+}
+function closeSession(){
+ locations=null;clearTimeout(lockTimer);lookupIndex=contentKey=version=cache=null;numericIds=false;
+ $('app').hidden=true;clearScreen();$('status').replaceChildren();$('signin').hidden=false;
+ $('user').value='';$('pass').value='';hint('login-msg','');$('user').focus();
+}
+function resetClock(){
+ clearTimeout(lockTimer);
+ if(lookupIndex)lockTimer=setTimeout(closeSession,15*60*1000);
+}
+async function lookup(sap){
+ if(!lookupIndex||busy)return;
+ if(!/^\d{1,10}$/.test(sap)){hint('message','اكتب رقم SAP بالأرقام فقط (حتى 10 أرقام).',true);return}
+ const mine=++seq;
+ privateMode=false;hide();$('from').value='';$('to').value='';$('grain').value='day';$('claim-kind').value='';
+ sapShown=sap;busy=true;lock();hint('message','جارٍ البحث في السجل…');
+ try{
+  const key=numericIds?sap.replace(/^0+(?=\d)/,''):sap;
+  const part=lookupIndex[key];
+  if(!Number.isInteger(part)){hint('message','لم يُعثر على سجل لهذا الرقم في هذه النسخة.');return}
+  if(cache?.part!==part){
+   const rows=await unpack(contentKey,'block-'+part,'sap-v1/'+version+'/'+part);
+   if(mine!==seq)return;
+   cache={part,rows};
+  }
+  const x=cache.rows[key];if(!x)throw Error();
+  if(x.employee?.status==='identity_conflict'){hint('message','تعارض في هوية الموظف. حُجبت السجلات لتفادي خلط بيانات شخصين.',true);return}
+  if(!x.employee&&!x.diagnoses?.length&&!x.claims?.length&&!x.medications?.length){hint('message','لا توجد سجلات لهذا الرقم.');return}
+  data=x;renderIdentity();headerDates();claimKinds();render();$('result').hidden=false;hint('message','');
+ }catch{if(mine===seq){hide();hint('message','تعذّر قراءة السجل. تحقّق من اتصالك ثم أعد فتح رابطك الشخصي.',true)}}
+ finally{if(mine===seq){busy=false;lock()}}
+}
+$('unlock').addEventListener('submit',unlock);
+$('close').addEventListener('click',closeSession);
+/*RECORD_EVENTS*/
+$('find').addEventListener('submit',e=>{e.preventDefault();lookup(digits($('sap').value))});
+$('sap').addEventListener('input',()=>{if(sapShown&&digits($('sap').value)!==sapShown){++seq;sapShown=null;busy=false;hide();lock();hint('message','اضغط «عرض السجل» للبحث بالرقم الجديد.')}});
+$('clear').addEventListener('click',clearScreen);
+$('privacy').addEventListener('click',()=>{privateMode=!privateMode;renderIdentity()});
+for(const id of ['from','to','grain','claim-kind'])$(id).addEventListener('change',render);
+$('reset-period').addEventListener('click',()=>{$('from').value='';$('to').value='';render();$('from').focus()});
+/*END_RECORD_EVENTS*/
+for(const name of ['keydown','pointerdown','wheel'])document.addEventListener(name,resetClock,{passive:true});
+addEventListener('pagehide',closeSession);
+lock();
+
+prepare();
+</script>
+</body></html>
