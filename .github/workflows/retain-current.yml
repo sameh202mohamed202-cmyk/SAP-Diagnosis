@@ -1,0 +1,37 @@
+name: Retain current release
+on:
+  push:
+    branches: [maintenance-8f2354b]
+    paths: ['.github/workflows/retain-current.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  retain:
+    if: github.repository == 'sameh202mohamed202-cmyk/SAP-Diagnosis' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify current files and retain only this snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=8f2354b5be83a8bf1ecb801e569ebc61e52a815b
+          tree=806e3a24ca50b2f34bedc1118e50e43d2182f842
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch -q --no-tags --depth=1 origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$expected"
+          test "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree"
+          test "$(git ls-tree -r --name-only FETCH_HEAD | wc -l)" = 19
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          snapshot=$(git commit-tree "$tree" -m 'Current release 16076821')
+          test "$(git rev-list --count "$snapshot")" = 1
+          git push --force-with-lease=refs/heads/main:$expected origin "$snapshot:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$snapshot"
+          echo "Approved tree retained at $snapshot"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
